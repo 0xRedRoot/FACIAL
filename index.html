@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ميزان — تقرير نسب الوجه</title>
+<style>html,body{margin:0;background:#F4F0E6;color:#2b2b2b;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}body{display:grid;place-items:center;min-height:100vh}#m{padding:24px;text-align:center;line-height:1.8;font-size:16px}</style>
+</head>
+<body>
+<div id="m">جارٍ تحميل التطبيق…</div>
+<script>
+var PARTS = ["22-p01.txt","21-p02.txt","24-p03.txt","26-p04.txt","28-p05.txt","30-p06.txt","31-p07.txt","33-p08.txt","39-p09.txt","37-p10.txt"];
+(function () {
+  function fail(msg) { var el = document.getElementById("m"); if (el) el.textContent = "تعذر تحميل التطبيق: " + msg; }
+  (async function () {
+    try {
+      var bufs = [];
+      for (var i = 0; i < PARTS.length; i++) {
+        var r = await fetch(PARTS[i], { cache: "force-cache" });
+        if (!r.ok) throw new Error(PARTS[i] + " " + r.status);
+        bufs.push(await r.arrayBuffer());
+      }
+      var html = await new Blob(bufs).text();
+      document.open();
+      document.write(html);
+      document.close();
+    } catch (e) { fail(e.message); }
+  })();
+})();
+</script>
+</body>
+</html>
